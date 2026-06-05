@@ -4,19 +4,16 @@ A small, self-contained Model Context Protocol server that talks directly to an
 on-prem Jira Server / Data Center instance over the REST API v2 using HTTP basic
 auth. Built with FastMCP.
 
-Run it like:
-
-    python server.py \
-        --jira-url https://your-jira-host:8443 \
-        --jira-username safsar \
-        --jira-password 'P@$$w0rd10'
-
-Every flag can also be supplied via an environment variable
-(JIRA_URL, JIRA_USERNAME, JIRA_PASSWORD, JIRA_SSL_VERIFY, JIRA_TEAM).
-
 Credentials and the team roster are read from a ``.env`` file sitting next to
 this script (see ``.env.example``); it is git-ignored so secrets never get
-committed.
+committed. With ``.env`` in place, just run:
+
+    python server.py
+
+The same settings can be supplied via environment variables
+(JIRA_URL, JIRA_USERNAME, JIRA_PASSWORD, JIRA_SSL_VERIFY, JIRA_TEAM) or
+overridden with the matching CLI flags
+(--jira-url, --jira-username, --jira-password, --ssl-verify, --team).
 """
 
 from __future__ import annotations
@@ -288,7 +285,7 @@ def jira_update_issue(issue_key: str, fields: dict[str, Any]) -> dict[str, Any]:
     Args:
         issue_key: The issue key, e.g. "PROJ-123".
         fields: A dict of Jira field updates in REST format, e.g.
-            {"summary": "New title", "assignee": {"name": "safsar"}, "labels": ["x"]}.
+            {"summary": "New title", "assignee": {"name": "jdoe"}, "labels": ["x"]}.
     """
     _request("PUT", f"issue/{issue_key}", json={"fields": fields})
     return {"key": issue_key, "updated": True}

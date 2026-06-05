@@ -54,10 +54,23 @@ Every value can still be overridden with a flag if you prefer:
 
 ## Using it from Claude Code
 
-`.mcp.json` in this directory registers the server as **`jira-custom`**. Claude
-Code picks up project-scoped `.mcp.json` automatically; approve it when prompted,
-or run `/mcp` to check its status. It is deliberately named `jira-custom` so it
-does not collide with any existing `jira` MCP.
+Register the server once at **user scope** so it is available in every project on
+your machine (it reads credentials from `.env`, so no secrets go in any Claude
+config):
+
+```bash
+claude mcp add --scope user jira-custom -- "<repo>\.venv\Scripts\python.exe" "<repo>\server.py"
+```
+
+Replace `<repo>` with the absolute path to this checkout on your machine.
+
+Then `claude mcp list` should show **`jira-custom`**, and `/mcp` reports its
+status inside a session. It is deliberately named `jira-custom` so it does not
+collide with any existing `jira` MCP.
+
+> Keep this folder where it is — the registration uses absolute paths to
+> `.venv` and `server.py`. If you move the repo, re-run `claude mcp add` with the
+> new paths (and recreate `.venv`, since virtualenvs don't relocate).
 
 ## Implementation note: the `maxResults` quirk
 
