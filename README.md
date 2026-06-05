@@ -2,7 +2,7 @@
 
 A small, self-contained [MCP](https://modelcontextprotocol.io) server that talks
 directly to the on-prem Jira Server / Data Center instance at
-`https://your-jira-host:8443` over REST API v2 using HTTP basic auth.
+`https://<address>:<port>` over REST API v2 using HTTP basic auth.
 
 Built with [FastMCP](https://github.com/jlowin/fastmcp). Single file: `server.py`.
 
